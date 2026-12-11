@@ -3,11 +3,39 @@
 
 ### Project Overview: 
 This project focuses on analyzing Airbnb listing data across ten cities to understand market distribution, advertized prices, property characteristics, host performance and guest review activity.
-The aim is to provide useful insights into how Airbnb listings differ across locations and property types, how hosts perform, and how guest reviews relate to listing ratings.
-+
-### Business Problem and Objectives
+The aim is to provide useful insights into how Airbnb listings differ across locations and property types, how hosts perform, and how guest reviews relate to listing ratings. 
+This project uses SQL Server for data preparation, data validation and analysis, and Power BI to develop interactive dashboards for presenting the findings.
 
-### Data
+### Business Problem 
+The accommodation marketplace contains listings with different prices, property types, room arrangements, host characteristics and guest ratings across locations. Understanding these differences can help hosts, prospective hosts, guests and other marketplace stakeholders make more informed decisions.
+This project investigates these differences across 10 cities to provide insights into listing distribution, pricing patterns, host performance and review activity.
+
+### Project Questions and Objectives
+The project aims to answer the following business questions:
+-  Which cities have the highest and lowest numbers of Airbnb listings?
+-  How do advertised listing prices vary across the 10 cities?
+-  Which room types and property types are most common?
+-  What listing characteristics are associated with higher advertised prices?
+-  How do host characteristics and performance indicators vary across cities?
+-  Which listings receive the highest review activity?
+-  How do listing-level review scores differ across property types and locations?
+-  Are there observable relationships between review activity and listing-level review ratings?
+-  Can listing prices be estimated using property characteristics and other available listing 
+information?
+The project objectives are to:
+- Understand Airbnb listing distribution across the selected cities.
+- Investigate advertised pricing patterns.
+- Compare property types and room types.
+- Examine host characteristics and available performance indicators.
+- Analyze historical review activity.
+- Investigate listing-level review ratings.
+- Develop an appropriate price prediction model.
+
+### Dataset Description
+The project uses two datasets:
+- Listings Table which contains information about Airbnb listings, hosts, locations, property types, room types, advertised prices, accommodation capacity and review scores.
+- Reviews Table which contains guest review information, including listing IDs, review IDs, review dates and reviewer IDs.
+
 ### Tools Used
 - Microsoft SQL Server for Data preparation, validation, querying and analysis
 - Microsoft Power BI for DAX calculations, data visualization and dashboard development
@@ -104,6 +132,14 @@ Average Response Rate = AVERAGE(Listings[host_response_rate])
 Cities Represented
 ```
 Cities Represented = DISTINCTCOUNT(Listings[city])
+```
+Median Price
+```
+Median Price = 
+CALCULATE(
+    MEDIAN(Listings[price]),
+    Listings[price] > 0
+)
 ```
 Maximum Price
 ```
