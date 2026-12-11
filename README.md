@@ -22,6 +22,7 @@ The project aims to answer the following business questions:
 -  Are there observable relationships between review activity and listing-level review ratings?
 -  Can listing prices be estimated using property characteristics and other available listing 
 information?
+
 The project objectives are to:
 - Understand Airbnb listing distribution across the selected cities.
 - Investigate advertised pricing patterns.
